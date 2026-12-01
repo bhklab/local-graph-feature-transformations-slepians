@@ -30,6 +30,8 @@ ipykernel = "*"
 jupyterlab = "*"
 pip = "*"
 pyyaml = ">=6.0.3,<7"
+scikit-learn = ">=1.9.1,<2"
+pandas = ">=3.1.1,<4"
 
 [pypi-dependencies]
 damply = ">=0.10.0, <0.11"
