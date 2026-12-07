@@ -7,6 +7,8 @@ from utilities.generate_graphs import generate_graph
 from utilities.generate_signals import generate_concentrated_subgraph
 from utilities.generate_signals import generate_concentrated_disjoint_subgraph
 from utilities.generate_signals import generate_zero_subgraph
+from utilities.generate_signals import generate_gmrf_signals
+
 
 def random_connected_subgraph(G, size, rng, exclude=()):
     """
@@ -37,7 +39,7 @@ def random_connected_subgraph(G, size, rng, exclude=()):
     return sorted(subgraph)
 
 
-def generate_data(graph_type, graph_params, subgraph_size=50, per_class_num=100, seed=1):
+def generate_data(graph_type, graph_params, subgraph_size=50, per_class_num=100, seed=1, sigma=0.3):
     graph = generate_graph(graph_type, True, **graph_params)
 
     # pick a main subgraph S and secondary subgraph T
@@ -46,20 +48,21 @@ def generate_data(graph_type, graph_params, subgraph_size=50, per_class_num=100,
     T = random_connected_subgraph(graph, subgraph_size, rng, S)
     # once we generate graph we need a 100 signals of each type on this graph 
 
-    classA = []
-    classB = []
-    classC = []
+    # classA = []
+    # classB = []
+    # classC = []
 
-    for _ in range(per_class_num):
-        sigA = generate_concentrated_subgraph(graph, graph.subgraph(S), rng)
-        sigB = generate_zero_subgraph(graph, graph.subgraph(S), rng)
-        sigC = generate_concentrated_disjoint_subgraph(graph, graph.subgraph(S), graph.subgraph(T), rng)
-        classA.append(sigA)
-        classB.append(sigB)
-        classC.append(sigC)
+    # for _ in range(per_class_num):
+    #     sigA = generate_concentrated_subgraph(graph, graph.subgraph(S), rng)
+    #     sigB = generate_zero_subgraph(graph, graph.subgraph(S), rng)
+    #     sigC = generate_concentrated_disjoint_subgraph(graph, graph.subgraph(S), graph.subgraph(T), rng)
+    #     classA.append(sigA)
+    #     classB.append(sigB)
+    #     classC.append(sigC)
 
-    X = np.vstack([classA,classB,classC])
-    y = np.repeat([0, 1, 2], per_class_num)
-    return graph, S, T, X,y
+    # X = np.vstack([classA,classB,classC])
+    # y = np.repeat([0, 1, 2], per_class_num)
+    X,y = generate_gmrf_signals(graph,S, rng, per_class_num, sigma=sigma)
+    return graph, S, T, X, y
     
 
