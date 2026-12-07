@@ -1,0 +1,12 @@
+{
+  "experimentname": "er_test1",
+  "graphtype": "erdos_renyi",
+  "numnodes": 500,
+  "p": 0.02,
+  "subgraphsize": 50,
+  "bandwidths": [
+    10,
+    20,
+    30
+  ]
+}

@@ -1,0 +1,17 @@
+run_name,accuracy,roc_auc,balanced_accuracy
+"Feature: raw_signal, Model name: random_forest",1.0,1.0,1.0
+"Feature: raw_signal, Model name: log_reg",0.4222222222222222,0.5886263533318404,0.42982783500024874
+"Feature: gft, Model name: random_forest",0.9666666666666667,0.9989475143254843,0.9655172413793104
+"Feature: gft, Model name: log_reg",0.4444444444444444,0.5876303034437469,0.45363735880977263
+"Feature: Slepian,bandwidth:10,type=mu, Model name: random_forest",0.8888888888888888,0.9652539707142727,0.8834154351395731
+"Feature: Slepian,bandwidth:10,type=mu, Model name: log_reg",0.43333333333333335,0.5309339013285542,0.43533860775240085
+"Feature: Slepian,bandwidth:10,type=xi, Model name: random_forest",0.9111111111111111,0.974071502814733,0.9090287107528487
+"Feature: Slepian,bandwidth:10,type=xi, Model name: log_reg",0.43333333333333335,0.5296740294343325,0.436731850524954
+"Feature: Slepian,bandwidth:20,type=mu, Model name: random_forest",0.9555555555555556,0.9962313925004711,0.9554162312783002
+"Feature: Slepian,bandwidth:20,type=mu, Model name: log_reg",0.5777777777777777,0.664045180091674,0.5804224511121063
+"Feature: Slepian,bandwidth:20,type=xi, Model name: random_forest",0.9666666666666667,0.9976410383989843,0.9669104841518634
+"Feature: Slepian,bandwidth:20,type=xi, Model name: log_reg",0.5666666666666667,0.6560699474042216,0.5699109319798975
+"Feature: Slepian,bandwidth:30,type=mu, Model name: random_forest",0.9888888888888889,0.9998115696250235,0.9885057471264368
+"Feature: Slepian,bandwidth:30,type=mu, Model name: log_reg",0.5,0.6114744134116152,0.5079116286012838
+"Feature: Slepian,bandwidth:30,type=xi, Model name: random_forest",1.0,1.0,1.0
+"Feature: Slepian,bandwidth:30,type=xi, Model name: log_reg",0.4666666666666667,0.6028709701235305,0.47441160372194857
