@@ -1,8 +1,8 @@
 # Local Graph Feature Transformations for Drug Response Prediction
 
-**Authors:** [Izabelle Marianne](https://github.com/izabellemarianne), James Bannon
+**Authors:** [Izabelle Marianne](https://github.com/izabellemarianne), [James Bannon](https://github.com/jbannon)
 
-**Contact:** [bhklab.izabellemarianne@gmail.com](mailto:bhklab.izabellemarianne@gmail.com)
+**Contact:** [bhklab.jamesbannon@gmail.com](mailto:bhklab.jamesbannon@gmail.com)
 
 **Description:** We aim to develop a novel feature transform based on the construct of Graph Slepians. The idea is to enrich gene expression measurements by mapping expression values to genes in a gene-gene interaction (GGI) graph and then use graph Slepians to focus on subgraphs of interest.
 

@@ -1,5 +1,19 @@
-# Raw Data Directory
+# Raw Data Files
 
+
+The raw data for this project consists of:
+
+- biological networks downloaded
+- pathways
+- drug target pathways
+
+
+
+
+
+## 
+
+MDSIG Hallmark Genes
 ## Purpose
 
 This directory is for storing **immutable raw data files** that serve as the original source data for your project. Raw data should never be modified after being placed here.

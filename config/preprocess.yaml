@@ -1,0 +1,38 @@
+DGI-DB:
+  dir: "DGIdb"
+  min_drug_spec: 0.75
+  min_gene_spec: 0.75
+  min_interac: 0.75
+  keep_cols: ['drug_name','gene_concept_id','gene_name']
+  #'interaction_types','interaction_source_db_name','interaction_source_db_version']
+  # valid_sources: ['TTD','ChEMBL']
+
+DRUGS: 
+    names: ["Erlotinib","Gefitinib","Lapatinib","Trametinib","Palbociclib","Olaparib","Navitoclax"]
+
+
+STRING:
+  dir: "STRING"
+  version: "v12.5"
+  evidence_channels: ['coexpression','experimental','database']
+  aliases: "protein.aliases"
+  all: "protein.links.detailed"
+  physical: "protein.physical.links.detailed"
+  regulatory: "protein.regulatory.links.detailed"
+  keep_sources: ["UniProt_AC","BioMart_HUGO","Ensembl_HGNC_hgnc_id","Ensembl_ChEMBL","Ensembl_gene"]
+  
+
+
+PSETS:
+  GDSC2:
+    dir: "GDSC2"
+    name: "GDSC_2020(v2-8.2)"
+    ext: ".rds"
+    stem: "EGAR"
+  GCSI:
+    dir: "gcSI"
+    name: "gCSI_2019"
+    ext: ".rds"
+    stem: "EGAN"
+  # params:
+  #   drop_types: ["Myeloid","Lymphoid"]

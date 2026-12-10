@@ -2,12 +2,12 @@
 name = "local-graph-feature-transformations-slepians"
 authors = [
     "Izabelle Marianne <bhklab.izabellemarianne@gmail.com>",
-    "James Bannon"
+    "James Bannon" 
 ]
 description = "We aim to develop a novel feature transform based on the construct of Graph Slepians. The idea is to enrich gene expression measurements by mapping expression values to genes in a gene-gene interaction (GGI) graph and then use graph Slepians to focus on subgraphs of interest."
 license = "MIT"
-channels = ["conda-forge", "bioconda"]
-platforms = ["osx-arm64", "linux-64", "win-64", "osx-64"]
+channels = ["conda-forge", "bioconda","pypi"]
+platforms = ["osx-arm64", "linux-64","osx-64"]
 
 [environments]
 quality = { features = ["quality"], solve-group = "default" }
@@ -22,19 +22,53 @@ env.RAWDATA = "${PIXI_PROJECT_ROOT}/data/rawdata"
 env.PROCDATA = "${PIXI_PROJECT_ROOT}/data/procdata"
 env.RESULTS = "${PIXI_PROJECT_ROOT}/data/results"
 env.SCRIPTS = "${PIXI_PROJECT_ROOT}/workflow/scripts"
+env.R_LIBS_USER = "${PIXI_PROJECT_ROOT}/.pixi/r-library"
+env.TAR = "/usr/bin/tar"
 
 [dependencies]
-python = ">=3.13"
+python = "3.13.*"
 ipython = "*"
 ipykernel = "*"
 jupyterlab = "*"
 pip = "*"
+networkx = ">=3.7,<4"
+matplotlib = ">=3.11.2,<4"
+seaborn = ">=0.13.2,<0.14"
+scipy = ">=1.18.1,<2"
+openpyxl = ">=3.1.5,<4"
+pyyaml = ">=6.0.3,<7"
+nextflow = ">=26.10.7,<27"
+tqdm = ">=4.70.1,<5"
+r-base = "4.6.*"
+compilers = ">=2.0.0,<3"
+pkg-config = ">=0.29.2,<0.30"
+libxml2 = ">=2.15.4,<3"
+libxml2-devel = ">=2.15.4,<3"
+cvxopt = "==1.3.3"
+pygraphviz = ">=1.14,<3"
+umap-learn = ">=0.6.0,<0.7"
+
+
 
 [pypi-dependencies]
 damply = ">=0.10.0, <0.11"
+mklpy = ">=0.4.3, <0.7"
+pygsp = "*"
+igraph = ">=1.0.0, <2"
+
+
+
 
 [tasks]
 example_script = {cmd="python $SCRIPTS/example_script.py", description="Run an example script"}
+setup-r = {cmd="Rscript $SCRIPTS/setup.R", description="Set up required R environment"}
+
+
+
+
+
+
+
 
 ############################################## QUALITY ###############################################
 # Quality includes linting, type checking, and formatting
